@@ -15,6 +15,7 @@ Route::get('/menu', [PageController::class, 'menu'])->name('menu');
 Route::get('/admin', [PageController::class, 'admin'])->name('admin');
 Route::post('/admin/users', [PageController::class, 'storeUser'])->name('admin.users.store');
 Route::post('/admin/tool-types', [PageController::class, 'storeToolType'])->name('admin.tool-types.store');
+Route::post('/admin/servers', [PageController::class, 'storeServer'])->name('admin.servers.store');
 Route::get('/report', [PageController::class, 'report'])->name('report');
 Route::get('/role', [PageController::class, 'role'])->name('role');
 Route::get('/workflow/peminjaman', [WorkflowController::class, 'peminjaman'])->name('workflow.peminjaman');
@@ -34,3 +35,4 @@ Route::post('/peminjaman/{id}/mobilize', [LoanController::class, 'mobilize'])->n
 Route::post('/peminjaman/{id}/return', [LoanController::class, 'returnTool'])->name('peminjaman.return');
 
 Route::post('/set-role', [SessionController::class, 'setRole'])->name('set-role');
+Route::post('/set-area', [SessionController::class, 'setArea'])->name('set-area');

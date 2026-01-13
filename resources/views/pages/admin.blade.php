@@ -198,9 +198,81 @@
             </div>
         </div>
     @elseif ($activeTab === 'server')
-        <div class="itool-table-wrap itool-box">
-            <div class="itool-section-title">Tambah Server</div>
-            <div class="itool-section-subtitle">Form penambahan server akan ditambahkan.</div>
+        <div class="row g-4">
+            <div class="col-12 col-lg-5">
+                <div class="itool-table-wrap itool-box">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div>
+                            <div class="itool-section-title mb-1">Tambah Server</div>
+                            <div class="itool-section-subtitle">Simpan data server internal</div>
+                        </div>
+                    </div>
+                    @if (!$canAddServer)
+                        <div class="alert alert-danger mb-0">Access denied</div>
+                    @else
+                        <form method="POST" action="{{ route('admin.servers.store') }}" class="row g-3">
+                            @csrf
+                            <div class="col-12">
+                                <label class="form-label">Nama Server</label>
+                                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">IP Address</label>
+                                <input type="text" name="ip_address" class="form-control" value="{{ old('ip_address') }}">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Lokasi</label>
+                                <input type="text" name="location" class="form-control" value="{{ old('location') }}">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" name="status">
+                                    <option value="Active" {{ old('status') === 'Active' ? 'selected' : '' }}>Active</option>
+                                    <option value="Standby" {{ old('status') === 'Standby' ? 'selected' : '' }}>Standby</option>
+                                    <option value="Maintenance" {{ old('status') === 'Maintenance' ? 'selected' : '' }}>Maintenance</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100">Simpan Server</button>
+                            </div>
+                        </form>
+                    @endif
+                </div>
+            </div>
+            <div class="col-12 col-lg-7">
+                <div class="itool-table-wrap itool-box">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="itool-section-title">Daftar Server</div>
+                        <div class="itool-section-subtitle">Total {{ count($servers) }} server</div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>IP Address</th>
+                                    <th>Lokasi</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($servers as $server)
+                                    <tr>
+                                        <td>{{ $server['name'] }}</td>
+                                        <td>{{ $server['ip_address'] }}</td>
+                                        <td>{{ $server['location'] }}</td>
+                                        <td>{{ $server['status'] }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="text-center">Belum ada server.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     @else
         <div class="itool-filter itool-box mb-4">
