@@ -1,0 +1,1522 @@
+:root {
+    --itool-orange: #f5b44b;
+    --itool-orange-deep: #c77a22;
+    --itool-blue: #35b8ff;
+    --itool-blue-dark: #0b1d33;
+    --itool-blue-light: #6ad7ff;
+    --itool-ink: #0b1424;
+    --itool-ice: #e7f5ff;
+    --itool-neo: #2ee3ff;
+    --itool-emerald: #41f2b6;
+    --itool-slate: #18283f;
+    --glass: rgba(9, 20, 36, 0.45);
+}
+
+body {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: #e9f5ff;
+    background:
+        radial-gradient(60% 50% at 20% 15%, rgba(46, 227, 255, 0.18), transparent 60%),
+        radial-gradient(55% 40% at 85% 10%, rgba(65, 242, 182, 0.16), transparent 65%),
+        radial-gradient(70% 55% at 50% 85%, rgba(53, 184, 255, 0.12), transparent 60%),
+        linear-gradient(180deg, #0a1424 0%, #0c1b30 50%, #0a1628 100%);
+    min-height: 100vh;
+}
+
+.itool-bg-accents {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.itool-bg-accents::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 36px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 36px);
+    opacity: 0.3;
+    animation: itool-grid-drift 16s linear infinite;
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(50px);
+    opacity: 0.55;
+    mix-blend-mode: screen;
+}
+
+.bg-blob.blob-1 {
+    width: 420px;
+    height: 420px;
+    left: -120px;
+    top: -160px;
+    background: radial-gradient(circle, rgba(53, 184, 255, 0.65), transparent 70%);
+}
+
+.bg-blob.blob-2 {
+    width: 360px;
+    height: 360px;
+    right: -140px;
+    top: 80px;
+    background: radial-gradient(circle, rgba(65, 242, 182, 0.55), transparent 70%);
+}
+
+.bg-blob.blob-3 {
+    width: 420px;
+    height: 420px;
+    right: 10%;
+    bottom: -200px;
+    background: radial-gradient(circle, rgba(245, 180, 75, 0.45), transparent 70%);
+}
+
+@keyframes itool-grid-drift {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(36px);
+    }
+}
+
+.itool-topbar {
+    background: linear-gradient(110deg, rgba(7, 16, 28, 0.92), rgba(12, 28, 48, 0.92));
+    border-bottom: 1px solid rgba(53, 184, 255, 0.2);
+    padding: 0.75rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 32px rgba(2, 10, 20, 0.5);
+}
+
+.itool-topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(53, 184, 255, 0.75), rgba(65, 242, 182, 0.55), rgba(245, 180, 75, 0.4));
+}
+
+.itool-topbar .btn-light {
+    background: rgba(12, 26, 45, 0.55);
+    border: 1px solid rgba(53, 184, 255, 0.35);
+    color: #e9f5ff;
+}
+
+.itool-topbar .btn-light:hover {
+    background: rgba(53, 184, 255, 0.2);
+    border-color: rgba(53, 184, 255, 0.55);
+    color: #ffffff;
+}
+
+.theme-toggle {
+    background: rgba(53, 184, 255, 0.18);
+    border: 1px solid rgba(53, 184, 255, 0.4);
+    color: #e9f5ff;
+    border-radius: 999px;
+    box-shadow: 0 8px 16px rgba(2, 10, 20, 0.35);
+}
+
+.theme-toggle:hover {
+    background: rgba(53, 184, 255, 0.32);
+    color: #ffffff;
+}
+
+.itool-menu-strip {
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    color: #04121f;
+    padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    box-shadow: 0 12px 28px rgba(53, 184, 255, 0.35);
+    text-transform: uppercase;
+}
+
+.itool-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.45rem 1rem;
+    border-radius: 14px;
+    background: rgba(9, 20, 36, 0.6);
+    border: 1px solid rgba(53, 184, 255, 0.25);
+    box-shadow: 0 16px 28px rgba(2, 10, 20, 0.35);
+    backdrop-filter: blur(10px);
+}
+
+.itool-brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(130deg, #1f8bff 0%, #2ee3ff 100%);
+    color: #04121f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 12px 20px rgba(46, 227, 255, 0.3);
+}
+
+.itool-brand-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #e9f5ff;
+    letter-spacing: 0.04em;
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.itool-brand-subtitle {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(233, 245, 255, 0.65);
+}
+
+.itool-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.itool-logo-box {
+    border: 1px solid rgba(53, 184, 255, 0.25);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    text-align: center;
+    min-width: 96px;
+    background: rgba(9, 20, 36, 0.6);
+    box-shadow: 0 10px 22px rgba(2, 10, 20, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.itool-logo-title {
+    font-weight: 700;
+    color: #e9f5ff;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.itool-logo-subtitle {
+    font-size: 0.7rem;
+    color: rgba(233, 245, 255, 0.6);
+    letter-spacing: 0.14em;
+}
+
+.itool-main {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.itool-box {
+    border-radius: 16px;
+    box-shadow: 0 24px 40px rgba(2, 10, 20, 0.5);
+}
+
+.itool-sidebar {
+    background: linear-gradient(160deg, rgba(7, 18, 34, 0.92) 0%, rgba(13, 33, 58, 0.92) 100%);
+    color: #ffffff;
+    padding: 1.3rem;
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(2, 10, 20, 0.5);
+    min-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.itool-sidebar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(180px 160px at 20% 15%, rgba(46, 227, 255, 0.16), transparent 70%),
+        radial-gradient(160px 140px at 80% 90%, rgba(65, 242, 182, 0.12), transparent 70%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.itool-sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+.itool-content {
+    background: linear-gradient(135deg, rgba(10, 26, 46, 0.88) 0%, rgba(12, 40, 70, 0.88) 100%);
+    color: #e9f5ff;
+    padding: 1.5rem;
+    border: 1px solid rgba(53, 184, 255, 0.18);
+    border-radius: 18px;
+    min-height: 520px;
+    backdrop-filter: blur(14px);
+}
+
+.itool-offcanvas {
+    width: 280px;
+}
+
+.itool-user-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(53, 184, 255, 0.35);
+    border-radius: 16px;
+    padding: 0.9rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 16px 32px rgba(2, 10, 20, 0.45);
+    backdrop-filter: blur(10px);
+}
+
+.itool-user-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    opacity: 0.75;
+}
+
+.itool-user-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 0.1rem;
+}
+
+.itool-user-meta {
+    font-size: 0.78rem;
+    opacity: 0.95;
+    margin-top: 0.1rem;
+}
+
+.itool-role-badge {
+    display: inline-block;
+    margin-top: 0.6rem;
+    background: linear-gradient(90deg, rgba(53, 184, 255, 0.35), rgba(65, 242, 182, 0.25));
+    border-radius: 999px;
+    padding: 0.22rem 0.85rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #04121f;
+    font-weight: 700;
+}
+
+.itool-nav-title {
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: rgba(233, 245, 255, 0.75);
+    padding-left: 0.9rem;
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.itool-nav-group + .itool-nav-group {
+    margin-top: 1.1rem;
+}
+
+.itool-nav-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.itool-nav-toggle {
+    color: rgba(233, 245, 255, 0.65);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.itool-nav-toggle:hover {
+    color: rgba(233, 245, 255, 0.9);
+}
+
+.itool-nav-toggle.collapsed {
+    transform: rotate(-90deg);
+}
+
+.itool-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.itool-btn-menu {
+    display: inline-block;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(7, 18, 32, 0.55);
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 0 0 rgba(255, 255, 255, 0);
+}
+
+.itool-btn-menu:hover {
+    background: rgba(53, 184, 255, 0.18);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 16px rgba(2, 10, 20, 0.35);
+}
+
+.itool-btn-menu.active {
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    border-color: rgba(53, 184, 255, 0.65);
+    color: #04121f;
+    box-shadow: 0 12px 20px rgba(46, 227, 255, 0.35);
+}
+
+.itool-page-title {
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.itool-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.96rem;
+}
+
+.itool-status-pill {
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.25), rgba(65, 242, 182, 0.2));
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e9f5ff;
+    border: 1px solid rgba(53, 184, 255, 0.3);
+}
+
+.itool-stat-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(233, 245, 255, 0.92));
+    color: var(--itool-ink);
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    box-shadow: 0 16px 30px rgba(2, 10, 20, 0.25);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.itool-stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #53708b;
+}
+
+.itool-stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 0.3rem;
+}
+
+.itool-stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: rgba(53, 184, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 1px rgba(15, 39, 64, 0.1), 0 6px 16px rgba(46, 227, 255, 0.18);
+    color: #1f8bff;
+}
+
+.itool-stat-icon .bi {
+    font-size: 1.4rem;
+}
+
+.itool-section-title {
+    font-weight: 600;
+    color: #12263d;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.itool-section-subtitle {
+    font-size: 0.8rem;
+    color: #506b84;
+}
+
+.itool-table-wrap {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--itool-ink);
+    padding: 1rem;
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    border-radius: 16px;
+}
+
+.itool-dashboard {
+    position: relative;
+    z-index: 0;
+}
+
+.itool-dashboard::before {
+    content: "";
+    position: absolute;
+    top: -28px;
+    left: -18px;
+    right: -18px;
+    height: 180px;
+    border-radius: 24px;
+    background:
+        radial-gradient(180px 120px at 10% 10%, rgba(53, 184, 255, 0.25), transparent 70%),
+        radial-gradient(180px 120px at 85% 15%, rgba(65, 242, 182, 0.22), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent);
+    z-index: 0;
+}
+
+.itool-dashboard > * {
+    position: relative;
+    z-index: 1;
+}
+
+.itool-dashboard-hero {
+    background: linear-gradient(135deg, rgba(9, 20, 36, 0.65) 0%, rgba(13, 34, 58, 0.75) 100%);
+    border: 1px solid rgba(53, 184, 255, 0.3);
+    padding: 1.25rem 1.5rem;
+    border-radius: 18px;
+    box-shadow: 0 22px 38px rgba(2, 10, 20, 0.45);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+}
+
+.itool-dashboard-hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(closest-side, rgba(53, 184, 255, 0.35), transparent);
+    opacity: 0.6;
+}
+
+.itool-dashboard-hero .itool-subtitle {
+    color: rgba(233, 245, 255, 0.8);
+}
+
+.itool-dashboard .itool-status-pill {
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    color: #04121f;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 24px rgba(46, 227, 255, 0.28);
+}
+
+.itool-dashboard .itool-box {
+    background: rgba(9, 20, 36, 0.55);
+    border: 1px solid rgba(53, 184, 255, 0.22);
+    backdrop-filter: blur(12px);
+}
+
+.itool-dashboard-stats .itool-stat-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(233, 245, 255, 0.94) 100%);
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    box-shadow: 0 18px 32px rgba(2, 10, 20, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.itool-dashboard-stats .itool-stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 999px;
+    background: #1f8bff;
+}
+
+.itool-dashboard-stats .itool-stat-card::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(closest-side, rgba(53, 184, 255, 0.2), transparent);
+}
+
+.itool-dashboard-stats > div:nth-child(1) .itool-stat-card::before {
+    background: #1f8bff;
+}
+
+.itool-dashboard-stats > div:nth-child(2) .itool-stat-card::before {
+    background: #41f2b6;
+}
+
+.itool-dashboard-stats > div:nth-child(3) .itool-stat-card::before {
+    background: #f5b44b;
+}
+
+.itool-dashboard-stats > div:nth-child(4) .itool-stat-card::before {
+    background: #ff6b6b;
+}
+
+.itool-dashboard-stats > div:nth-child(1) .itool-stat-icon {
+    color: #1f8bff;
+    background: rgba(31, 139, 255, 0.12);
+}
+
+.itool-dashboard-stats > div:nth-child(2) .itool-stat-icon {
+    color: #1fa97a;
+    background: rgba(65, 242, 182, 0.14);
+}
+
+.itool-dashboard-stats > div:nth-child(3) .itool-stat-icon {
+    color: #c77a22;
+    background: rgba(245, 180, 75, 0.18);
+}
+
+.itool-dashboard-stats > div:nth-child(4) .itool-stat-icon {
+    color: #d95555;
+    background: rgba(255, 107, 107, 0.18);
+}
+
+.itool-dashboard .itool-table-wrap {
+    border: 1px solid rgba(53, 184, 255, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 16px 28px rgba(2, 10, 20, 0.35);
+    background: rgba(9, 20, 36, 0.65);
+    color: #e9f5ff;
+    backdrop-filter: blur(10px);
+}
+
+.itool-dashboard .table thead th {
+    background: rgba(9, 20, 36, 0.8);
+    color: #e9f5ff;
+    border-color: rgba(53, 184, 255, 0.25);
+}
+
+.itool-dashboard .table {
+    color: rgba(233, 245, 255, 0.85);
+}
+
+.itool-dashboard .table tbody td {
+    color: rgba(233, 245, 255, 0.85);
+    border-color: rgba(53, 184, 255, 0.12);
+}
+
+.itool-dashboard .table tbody tr:hover {
+    background: rgba(53, 184, 255, 0.08);
+}
+
+.itool-dashboard .itool-user-context {
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.96), rgba(236, 247, 255, 0.96));
+    color: var(--itool-ink);
+}
+
+@keyframes itool-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.itool-dashboard-hero,
+.itool-dashboard-stats .itool-stat-card,
+.itool-dashboard .itool-table-wrap {
+    animation: itool-rise 0.55s ease both;
+}
+
+.itool-dashboard-stats > div:nth-child(2) .itool-stat-card {
+    animation-delay: 0.05s;
+}
+
+.itool-dashboard-stats > div:nth-child(3) .itool-stat-card {
+    animation-delay: 0.1s;
+}
+
+.itool-dashboard-stats > div:nth-child(4) .itool-stat-card {
+    animation-delay: 0.15s;
+}
+
+.itool-dashboard .itool-table-wrap + .itool-table-wrap {
+    animation-delay: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .itool-dashboard-hero,
+    .itool-dashboard-stats .itool-stat-card,
+    .itool-dashboard .itool-table-wrap {
+        animation: none;
+        transform: none;
+    }
+}
+
+.itool-peminjaman-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 1.25rem;
+}
+
+.itool-tool-panel,
+.itool-cart-panel {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(233, 245, 255, 0.92));
+    border-radius: 18px;
+    padding: 1.25rem;
+    box-shadow: inset 0 0 0 1px rgba(53, 184, 255, 0.15), 0 18px 32px rgba(2, 10, 20, 0.18);
+    color: var(--itool-ink);
+}
+
+.itool-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.itool-tool-card {
+    border: 1px solid rgba(53, 184, 255, 0.25);
+    border-radius: 16px;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 22px rgba(2, 10, 20, 0.12);
+    color: var(--itool-ink);
+}
+
+.itool-tool-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.itool-tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.itool-tool-name {
+    font-weight: 600;
+    color: var(--itool-ink);
+}
+
+.itool-tool-qty {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(30, 166, 114, 0.14);
+    color: #1e7d5a;
+    border: 1px solid rgba(30, 166, 114, 0.3);
+    white-space: nowrap;
+}
+
+.itool-tool-qty-empty {
+    background: rgba(108, 117, 125, 0.14);
+    color: #6c757d;
+    border-color: rgba(108, 117, 125, 0.3);
+}
+
+.itool-tool-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.itool-tool-code {
+    font-size: 0.82rem;
+    color: #5b6f82;
+}
+
+.itool-tool-status {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(15, 39, 64, 0.08);
+    color: var(--itool-ink);
+}
+
+.itool-add-to-cart {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #04121f;
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.9), rgba(65, 242, 182, 0.9));
+    box-shadow: 0 8px 18px rgba(46, 227, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    align-self: start;
+}
+
+.itool-add-to-cart:not(.disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(22, 50, 74, 0.2);
+}
+
+.itool-cart-wrapper {
+    min-height: 200px;
+    border: 1px dashed rgba(53, 184, 255, 0.3);
+    border-radius: 12px;
+    padding: 0.85rem;
+    background: rgba(53, 184, 255, 0.06);
+}
+
+.itool-cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.itool-cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 6px 12px rgba(15, 39, 64, 0.08);
+    color: var(--itool-ink);
+}
+
+.itool-cart-count {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--itool-ink);
+}
+
+.itool-cart-empty {
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 991.98px) {
+    .itool-peminjaman-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .itool-tool-panel,
+    .itool-cart-panel {
+        padding: 1rem;
+    }
+}
+
+.itool-user-context {
+    min-height: 120px;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(236, 247, 255, 0.9));
+    border-radius: 16px;
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    color: var(--itool-ink);
+}
+
+.itool-context-pill {
+    display: inline-flex;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    align-items: center;
+    justify-content: center;
+}
+
+.itool-context-pill-muted {
+    background: rgba(15, 39, 64, 0.08);
+    color: var(--itool-ink);
+    border-color: rgba(15, 39, 64, 0.15);
+}
+
+.itool-context-pill-orange {
+    background: rgba(245, 139, 43, 0.2);
+    color: var(--itool-orange-deep);
+    border-color: rgba(245, 139, 43, 0.4);
+}
+
+.itool-badge-status {
+    background: #e8eef5;
+    color: #1f3b54;
+    font-weight: 600;
+}
+
+.itool-tile {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(233, 245, 255, 0.9));
+    color: var(--itool-ink);
+    padding: 1rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(53, 184, 255, 0.2);
+    border-radius: 16px;
+}
+
+.itool-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 26px rgba(22, 50, 74, 0.2);
+    color: var(--itool-ink);
+}
+
+.itool-tile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(53, 184, 255, 0.18);
+    color: #1f8bff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 16px rgba(46, 227, 255, 0.2);
+}
+
+.itool-tile-title {
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+}
+
+.itool-tile-subtitle {
+    font-size: 0.85rem;
+    color: #55728b;
+}
+
+.itool-filter {
+    background: rgba(7, 18, 32, 0.5);
+    border: 1px solid rgba(53, 184, 255, 0.3);
+    padding: 1rem;
+}
+
+.itool-form-label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.itool-filter-info {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.itool-role-toggle {
+    border-color: #cfdbe8;
+}
+
+.itool-role-menu .dropdown-item.active {
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    color: #04121f;
+}
+
+.itool-submenu {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.itool-submenu-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(53, 184, 255, 0.3);
+    background: rgba(7, 18, 32, 0.55);
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    min-height: 52px;
+    box-shadow: 0 8px 18px rgba(2, 10, 20, 0.4);
+    gap: 0.85rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    will-change: transform;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.itool-submenu-link .label-text {
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    flex: 1;
+}
+
+.itool-submenu-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(53, 184, 255, 0.4), rgba(65, 242, 182, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 1px solid rgba(53, 184, 255, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 6px 14px rgba(2, 10, 20, 0.4);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    flex: 0 0 40px;
+}
+
+.itool-submenu-icon .bi {
+    font-size: 1.15rem;
+}
+
+.itool-submenu-link:hover {
+    background: rgba(53, 184, 255, 0.2);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.itool-submenu-link:hover .itool-submenu-icon {
+    background: rgba(53, 184, 255, 0.35);
+    box-shadow: 0 10px 18px rgba(2, 10, 20, 0.35);
+    transform: scale(1.05);
+}
+
+.itool-submenu-link.active {
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    border-color: rgba(53, 184, 255, 0.65);
+    color: #04121f;
+    box-shadow: 0 12px 24px rgba(46, 227, 255, 0.35);
+    transform: translateX(4px);
+}
+
+.itool-submenu-link::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.itool-submenu-link:hover::before,
+.itool-submenu-link.active::before {
+    opacity: 1;
+}
+
+.itool-submenu-link.active .itool-submenu-icon {
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 18px rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+}
+
+.itool-header-bar {
+    display: inline-block;
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    color: #04121f;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    box-shadow: 0 10px 22px rgba(46, 227, 255, 0.35);
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.flowchart {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.flow-node {
+    background: #ffffff;
+    color: var(--itool-ink);
+    border: 2px solid var(--itool-blue);
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    width: 220px;
+    margin: 0.2rem auto;
+    font-weight: 600;
+}
+
+.flow-decision {
+    width: 160px;
+    height: 160px;
+    background: #ffffff;
+    border: 2px solid var(--itool-blue);
+    margin: 0.5rem auto;
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--itool-ink);
+}
+
+.flow-decision span {
+    transform: rotate(-45deg);
+    display: block;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 0.5rem;
+}
+
+.flow-arrow {
+    text-align: center;
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin: 0.2rem 0;
+}
+
+.flow-branch {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.flow-branch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 200px;
+}
+
+.flow-branch-label {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--itool-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.flow-node-muted {
+    background: #fdecec;
+    border-color: #f1aeb5;
+    color: #842029;
+}
+
+.flow-node-disabled {
+    background: rgba(255, 255, 255, 0.7);
+    border-style: dashed;
+    color: #6c757d;
+}
+
+.flow-muted {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+}
+
+.workflow-steps {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--itool-ink);
+}
+
+.workflow-steps li {
+    margin-bottom: 0.6rem;
+}
+
+.workflow-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: #5c6f82;
+}
+
+.itool-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.itool-timeline-step {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.itool-timeline-step.active {
+    background: #ffffff;
+    color: var(--itool-ink);
+    font-weight: 600;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+.table {
+    color: var(--itool-ink);
+}
+
+.table thead th {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.itool-status-badge {
+    font-size: 0.85rem;
+}
+
+.badge-neon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: rgba(53, 184, 255, 0.18);
+    border: 1px solid rgba(53, 184, 255, 0.4);
+    color: #e9f5ff;
+    box-shadow: 0 8px 16px rgba(2, 10, 20, 0.35);
+}
+
+.badge-neon.pulse {
+    animation: itool-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes itool-pulse {
+    0%,
+    100% {
+        box-shadow: 0 8px 16px rgba(2, 10, 20, 0.35);
+    }
+    50% {
+        box-shadow: 0 12px 24px rgba(53, 184, 255, 0.45);
+    }
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #5f768d;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--itool-ink);
+}
+
+.stat-sparkline {
+    width: 90px;
+    height: 40px;
+}
+
+.sparkline-accent {
+    fill: none;
+    stroke: rgba(53, 184, 255, 0.7);
+    stroke-width: 3;
+}
+
+.animate-fade-in-up {
+    animation: itool-rise 0.55s ease both;
+}
+
+.text-xs {
+    font-size: 0.75rem;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+.text-lg {
+    font-size: 1.125rem;
+}
+
+.text-xl {
+    font-size: 1.25rem;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.rounded-lg {
+    border-radius: 0.5rem;
+}
+
+.text-gray-200 {
+    color: rgba(233, 245, 255, 0.85);
+}
+
+.text-gray-300 {
+    color: rgba(233, 245, 255, 0.7);
+}
+
+.text-gray-400 {
+    color: rgba(233, 245, 255, 0.55);
+}
+
+.text-blue-300 {
+    color: #35b8ff;
+}
+
+.text-cyan-300 {
+    color: #41f2b6;
+}
+
+.text-orange-200 {
+    color: #f7c671;
+}
+
+.text-orange-300 {
+    color: #f5b44b;
+}
+
+.role-header {
+    display: inline-block;
+    background: linear-gradient(120deg, rgba(53, 184, 255, 0.95) 0%, rgba(65, 242, 182, 0.95) 100%);
+    color: #04121f;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    box-shadow: 0 10px 22px rgba(46, 227, 255, 0.35);
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+}
+
+.table-role thead th {
+    background: var(--itool-blue);
+    color: #ffffff;
+    border-color: #4b86bc;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.table-role tbody td {
+    background: #ffffff;
+    font-size: 0.95rem;
+    color: var(--itool-ink);
+}
+
+.table-role tbody tr:nth-child(odd) td {
+    background: #f4f6fa;
+}
+
+.role-yes {
+    font-weight: 600;
+    color: #1f3b54;
+    text-transform: lowercase;
+}
+
+.sidebar-collapsed .sidebar-col {
+    flex: 0 0 116px;
+    max-width: 116px;
+}
+
+.sidebar-collapsed .main-col {
+    flex: 0 0 calc(100% - 116px);
+    max-width: calc(100% - 116px);
+}
+
+.sidebar-collapsed .itool-sidebar {
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: center;
+    width: 100%;
+}
+
+.sidebar-collapsed .itool-user-card {
+    padding: 0.3rem;
+    min-height: 58px;
+    position: relative;
+    box-shadow: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-collapsed .itool-user-card::after {
+    content: attr(data-initial);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(53, 184, 255, 0.28);
+    color: #04121f;
+    font-weight: 800;
+    font-size: 0.98rem;
+}
+
+.sidebar-collapsed .itool-user-card .itool-user-label,
+.sidebar-collapsed .itool-user-card .itool-user-name,
+.sidebar-collapsed .itool-user-card .itool-user-meta,
+.sidebar-collapsed .itool-user-card .itool-role-badge {
+    display: none;
+}
+
+.sidebar-collapsed .itool-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sidebar-collapsed .itool-nav-group {
+    margin: 0;
+}
+
+.sidebar-collapsed .itool-nav-title {
+    display: none;
+}
+
+.sidebar-collapsed .itool-submenu {
+    gap: 0.35rem;
+    align-items: center;
+    margin: 0;
+    width: 100%;
+}
+
+.sidebar-collapsed .itool-submenu-link {
+    padding: 0;
+    text-align: center;
+    border-radius: 12px;
+    width: 72px;
+    height: 72px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transform: none;
+}
+
+.sidebar-collapsed .itool-submenu-link:hover {
+    transform: scale(1.03);
+}
+
+.sidebar-collapsed .itool-submenu-link .label-text {
+    display: none;
+}
+
+.sidebar-collapsed .itool-submenu-link .itool-submenu-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    margin: 0;
+    flex: 0 0 50px;
+}
+
+.sidebar-collapsed .itool-submenu-link::after {
+    display: none;
+}
+
+.sidebar-collapsed .itool-submenu-link::before {
+    display: none;
+}
+
+.sidebar-collapsed .itool-btn-menu {
+    text-align: center;
+}
+
+.sidebar-toggle {
+    width: 34px;
+    height: 34px;
+    line-height: 1;
+}
+
+.sidebar-toggle-icon {
+    display: inline-block;
+    font-weight: 800;
+    color: var(--itool-ink);
+}
+
+.sidebar-toggle-inside {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.85);
+    color: #04121f;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(2, 10, 20, 0.25);
+}
+
+@media (max-width: 991.98px) {
+    .itool-main {
+        padding: 1rem;
+    }
+
+    .itool-content {
+        padding: 1.25rem;
+    }
+
+    .itool-logo-group {
+        gap: 0.5rem;
+    }
+
+    .itool-brand {
+        padding: 0.35rem 0.7rem;
+        gap: 0.6rem;
+    }
+
+    .itool-brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+
+    .itool-brand-subtitle {
+        display: none;
+    }
+}
