@@ -50,7 +50,8 @@
         (() => {
             const body = document.body;
             const toggleBtn = document.getElementById('sidebarToggle');
-            const storageKey = 'itool-sidebar-collapsed';
+            const storageKey = 'itool-sidebar-collapsed-v2';
+            localStorage.removeItem('itool-sidebar-collapsed');
             const applyState = (collapsed) => {
                 if (collapsed) {
                     body.classList.add('sidebar-collapsed');
@@ -80,17 +81,20 @@
             // Load saved submenu states
             const loadSubmenuStates = () => {
                 const saved = localStorage.getItem(submenuCollapseKey);
-                if (!saved) return;
-                
-                const collapsed = JSON.parse(saved);
+                const collapsed = saved ? JSON.parse(saved) : null;
+
                 document.querySelectorAll('.itool-nav-toggle').forEach(btn => {
                     const group = btn.dataset.group;
                     const navGroup = btn.closest('.itool-nav-group');
-                    if (collapsed[group]) {
+                    const isCollapsed = collapsed ? collapsed[group] !== false : true;
+
+                    if (isCollapsed) {
                         navGroup.classList.add('submenu-collapsed');
                         btn.classList.add('collapsed');
                         btn.setAttribute('aria-expanded', 'false');
                     } else {
+                        navGroup.classList.remove('submenu-collapsed');
+                        btn.classList.remove('collapsed');
                         btn.setAttribute('aria-expanded', 'true');
                     }
                 });

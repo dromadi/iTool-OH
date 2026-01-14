@@ -171,7 +171,7 @@
         @if ($showDashboard)
         <div class="itool-nav-group" data-group="dashboard">
             <div class="itool-nav-title-wrapper">
-                <div class="itool-nav-title">Dashboard</div>
+            <div class="itool-nav-title" data-short="DB">Dashboard</div>
                 <button class="itool-nav-toggle btn btn-sm btn-link p-0 ms-auto" type="button" data-group="dashboard" title="Collapse/Expand" aria-expanded="true">
                     <i class="bi bi-chevron-down"></i>
                 </button>
@@ -190,7 +190,7 @@
         @if ($showMenu)
             <div class="itool-nav-group" data-group="menu">
                 <div class="itool-nav-title-wrapper">
-                    <div class="itool-nav-title">Menu</div>
+                    <div class="itool-nav-title" data-short="MN">Menu</div>
                     <button class="itool-nav-toggle btn btn-sm btn-link p-0 ms-auto" type="button" data-group="menu" title="Collapse/Expand" aria-expanded="true">
                         <i class="bi bi-chevron-down"></i>
                     </button>
@@ -221,7 +221,7 @@
         @if ($showAdmin)
             <div class="itool-nav-group" data-group="admin">
                 <div class="itool-nav-title-wrapper">
-                    <div class="itool-nav-title">Admin</div>
+                    <div class="itool-nav-title" data-short="AD">Admin</div>
                     <button class="itool-nav-toggle btn btn-sm btn-link p-0 ms-auto" type="button" data-group="admin" title="Collapse/Expand" aria-expanded="true">
                         <i class="bi bi-chevron-down"></i>
                     </button>
@@ -250,7 +250,7 @@
         @if ($showReport)
             <div class="itool-nav-group mb-0" data-group="report">
                 <div class="itool-nav-title-wrapper">
-                    <div class="itool-nav-title">Report</div>
+                    <div class="itool-nav-title" data-short="RP">Report</div>
                     <button class="itool-nav-toggle btn btn-sm btn-link p-0 ms-auto" type="button" data-group="report" title="Collapse/Expand" aria-expanded="true">
                         <i class="bi bi-chevron-down"></i>
                     </button>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\FakeData;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PageController extends Controller
 {
@@ -130,6 +131,7 @@ class PageController extends Controller
             'servers' => $servers,
             'roles' => FakeData::roles(),
             'canAddUser' => FakeData::can('admin.tambah_pengguna'),
+            'canChangeUserRole' => FakeData::can('admin.ubah_role_pengguna'),
             'canAddToolType' => FakeData::can('admin.tambah_jenis_tool'),
             'canAddServer' => FakeData::can('admin.tambah_server'),
         ]);
@@ -166,6 +168,41 @@ class PageController extends Controller
         return redirect()
             ->route('admin', ['tab' => 'pengguna'])
             ->with('success', 'Pengguna berhasil ditambahkan.');
+    }
+
+    public function updateUserRole(Request $request, int $id)
+    {
+        if (!FakeData::can('admin.ubah_role_pengguna')) {
+            return back()->with('error', 'Access denied');
+        }
+
+        $allowedRoles = array_column(FakeData::roles(), 'key');
+
+        $validated = $request->validate([
+            'role_key' => ['required', 'string', 'max:30', Rule::in($allowedRoles)],
+        ]);
+
+        $users = FakeData::getUsersFromSession();
+        $updated = false;
+
+        foreach ($users as $index => $user) {
+            if ((int) ($user['id'] ?? 0) === $id) {
+                $users[$index]['role_key'] = $validated['role_key'];
+                $users[$index]['role'] = FakeData::getRoleLabel($validated['role_key']);
+                $updated = true;
+                break;
+            }
+        }
+
+        if (!$updated) {
+            return back()->with('error', 'Pengguna tidak ditemukan.');
+        }
+
+        FakeData::saveUsersToSession($users);
+
+        return redirect()
+            ->route('admin', ['tab' => 'pengguna'])
+            ->with('success', 'Role pengguna berhasil diperbarui.');
     }
 
     public function storeToolType(Request $request)

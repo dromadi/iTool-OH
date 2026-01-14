@@ -14,6 +14,7 @@ Route::get('/dashboard', [PageController::class, 'dashboard'])->name('dashboard'
 Route::get('/menu', [PageController::class, 'menu'])->name('menu');
 Route::get('/admin', [PageController::class, 'admin'])->name('admin');
 Route::post('/admin/users', [PageController::class, 'storeUser'])->name('admin.users.store');
+Route::post('/admin/users/{id}/role', [PageController::class, 'updateUserRole'])->name('admin.users.role');
 Route::post('/admin/tool-types', [PageController::class, 'storeToolType'])->name('admin.tool-types.store');
 Route::post('/admin/servers', [PageController::class, 'storeServer'])->name('admin.servers.store');
 Route::get('/report', [PageController::class, 'report'])->name('report');

@@ -15,13 +15,13 @@
                 <button class="btn btn-light btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
                     <i class="bi bi-list"></i> Menu
                 </button>
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-xl p-2 flex items-center justify-center" style="background: linear-gradient(135deg, #1f8bff 0%, #2ee3ff 100%); width: 45px; height: 45px;">
-                        <i class="bi bi-tools text-white text-xl"></i>
+                <div class="itool-brand">
+                    <div class="itool-brand-icon" aria-hidden="true">
+                        <i class="bi bi-tools"></i>
                     </div>
-                    <div>
-                        <div class="text-white font-bold" style="font-size: 1.1rem;">iTool OH</div>
-                        <div class="text-gray-300 text-xs">Internal Tool Control</div>
+                    <div class="itool-brand-text">
+                        <div class="itool-brand-title">iTool OH</div>
+                        <div class="itool-brand-subtitle">Internal Tool Control</div>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,88 @@
+<?php
+
+return [
+    'oracle' => [
+        'connection' => env('ITOOL_ORACLE_CONNECTION', 'oracle'),
+        'request_prefix' => env('ITOOL_REQUEST_PREFIX', 'REQ-OH-'),
+        'request_pad' => env('ITOOL_REQUEST_PAD', 4),
+        'tables' => [
+            'areas' => 'ITOOL_AREAS',
+            'roles' => 'ITOOL_ROLES',
+            'tools' => 'ITOOL_TOOLS',
+            'tool_types' => 'ITOOL_TOOL_TYPES',
+            'servers' => 'ITOOL_SERVERS',
+            'loan_requests' => 'ITOOL_LOAN_REQUESTS',
+            'loan_items' => 'ITOOL_LOAN_ITEMS',
+            'loan_audit' => 'ITOOL_LOAN_AUDIT',
+        ],
+        'columns' => [
+            'areas' => [
+                'code' => 'CODE',
+                'name' => 'NAME',
+            ],
+            'roles' => [
+                'key' => 'ROLE_KEY',
+                'label' => 'ROLE_LABEL',
+            ],
+            'tools' => [
+                'id' => 'ID',
+                'kode' => 'KODE',
+                'nama' => 'NAMA',
+                'area_owner' => 'AREA_OWNER',
+                'serial' => 'SERIAL_NO',
+                'status' => 'STATUS',
+            ],
+            'tool_types' => [
+                'id' => 'ID',
+                'name' => 'NAME',
+                'category' => 'CATEGORY',
+                'description' => 'DESCRIPTION',
+            ],
+            'servers' => [
+                'id' => 'ID',
+                'name' => 'NAME',
+                'ip_address' => 'IP_ADDRESS',
+                'location' => 'LOCATION',
+                'status' => 'STATUS',
+            ],
+            'loan_requests' => [
+                'id' => 'ID',
+                'request_no' => 'REQUEST_NO',
+                'area' => 'AREA',
+                'peminjam_area' => 'PEMINJAM_AREA',
+                'pemilik_area' => 'PEMILIK_AREA',
+                'project_leader' => 'PROJECT_LEADER',
+                'site' => 'SITE',
+                'purpose' => 'PURPOSE',
+                'status' => 'STATUS',
+                'logsheet_json' => 'LOGSHEET_JSON',
+                'surat_jalan_json' => 'SURAT_JALAN_JSON',
+                'created_at' => 'CREATED_AT',
+                'updated_at' => 'UPDATED_AT',
+            ],
+            'loan_items' => [
+                'id' => 'ID',
+                'loan_id' => 'LOAN_ID',
+                'tool_id' => 'TOOL_ID',
+                'tool_kode' => 'TOOL_CODE',
+                'tool_nama' => 'TOOL_NAME',
+                'serial' => 'SERIAL_NO',
+            ],
+            'loan_audit' => [
+                'id' => 'ID',
+                'loan_id' => 'LOAN_ID',
+                'time' => 'ACTION_AT',
+                'actor_role' => 'ACTOR_ROLE',
+                'actor_name' => 'ACTOR_NAME',
+                'from' => 'STATUS_FROM',
+                'to' => 'STATUS_TO',
+                'notes' => 'NOTES',
+            ],
+        ],
+        'sequences' => [
+            'loan_requests' => 'SEQ_LOAN_REQUESTS',
+            'loan_items' => 'SEQ_LOAN_ITEMS',
+            'loan_audit' => 'SEQ_LOAN_AUDIT',
+        ],
+    ],
+];

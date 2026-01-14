@@ -117,7 +117,23 @@
                                     <tr>
                                         <td>{{ $user['name'] }}</td>
                                         <td>{{ $user['area'] }}</td>
-                                        <td>{{ $user['role'] }}</td>
+                                        <td>
+                                            @if ($canChangeUserRole)
+                                                <form method="POST" action="{{ route('admin.users.role', $user['id']) }}" class="d-flex flex-wrap align-items-center gap-2">
+                                                    @csrf
+                                                    <select class="form-select form-select-sm" name="role_key" style="min-width: 140px;" required>
+                                                        @foreach ($roles as $role)
+                                                            <option value="{{ $role['key'] }}" {{ ($user['role_key'] ?? '') === $role['key'] ? 'selected' : '' }}>
+                                                                {{ $role['label'] }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary">Ubah</button>
+                                                </form>
+                                            @else
+                                                {{ $user['role'] }}
+                                            @endif
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
